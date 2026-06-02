@@ -20,7 +20,7 @@ new class extends Component
         try {
             $validated = $this->validate([
                 'current_password' => ['bail', 'required', 'string', 'current_password'], // Bail to avoid expensive hash check if other rules fail.
-                'password' => ['bail', 'required', 'string', Password::defaults(), 'confirmed'],
+                'password' => ['bail', 'required', 'string', 'confirmed', Password::defaults()], // Order 'confirmed' before defaults for early exit.
             ]);
         } catch (ValidationException $e) {
             $this->reset('current_password', 'password', 'password_confirmation');

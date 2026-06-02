@@ -13,3 +13,7 @@
 ## 2026-05-19 - Memoizing Rate Limiter Throttle Keys
 **Learning:** The `throttleKey()` method in authentication forms is often called multiple times per request (to check, hit, and clear limits). It usually involves string operations like `Str::lower`, `Str::transliterate`, and `request()->ip()`.
 **Action:** Memoize the `throttleKey()` result in a protected property within the Form object or component to avoid redundant processing.
+
+## 2026-06-02 - Validation Rule Ordering and Length Constraints
+**Learning:** Ordering validation rules from least to most expensive (e.g., 'confirmed' before 'Password::defaults()') combined with 'bail' ensures early exit and skips complex processing for invalid input. Adding 'max:255' to auth fields prevents the system from processing excessively large payloads.
+**Action:** Always place simple string comparisons and length checks before complex regex or hashing-based rules in validation arrays. Include 'max:255' on all public-facing auth input fields.
