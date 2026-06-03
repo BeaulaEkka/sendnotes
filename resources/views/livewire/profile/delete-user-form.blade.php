@@ -14,7 +14,7 @@ new class extends Component
     public function deleteUser(Logout $logout): void
     {
         $this->validate([
-            'password' => ['bail', 'required', 'string', 'current_password'], // Bail to avoid expensive hash check if other rules fail.
+            'password' => ['bail', 'required', 'string', 'current_password', 'max:255'], // Bail to avoid expensive hash check; max:255 to prevent large payload processing.
         ]);
 
         tap(Auth::user(), $logout(...))->delete();

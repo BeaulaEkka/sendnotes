@@ -14,7 +14,7 @@ new #[Layout('layouts.guest')] class extends Component
     public function sendPasswordResetLink(): void
     {
         $this->validate([
-            'email' => ['required', 'string', 'email'],
+            'email' => ['bail', 'required', 'string', 'email', 'max:255'], // Bail to exit early; max:255 to prevent large payload processing.
         ]);
 
         // We will send the password reset link to this user. Once we have attempted
