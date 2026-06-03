@@ -16,7 +16,7 @@ new #[Layout('layouts.guest')] class extends Component
     public function confirmPassword(): void
     {
         $this->validate([
-            'password' => ['bail', 'required', 'string', 'current_password'], // Use current_password to avoid a redundant DB query.
+            'password' => ['bail', 'required', 'string', 'current_password', 'max:255'], // Bail to avoid expensive hash check; max:255 to prevent large payload processing.
         ]);
 
         session(['auth.password_confirmed_at' => time()]);

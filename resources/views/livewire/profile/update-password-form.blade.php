@@ -19,8 +19,8 @@ new class extends Component
     {
         try {
             $validated = $this->validate([
-                'current_password' => ['bail', 'required', 'string', 'current_password'], // Bail to avoid expensive hash check if other rules fail.
-                'password' => ['bail', 'required', 'string', Password::defaults(), 'confirmed'],
+                'current_password' => ['bail', 'required', 'string', 'current_password', 'max:255'], // Bail to avoid expensive hash check; max:255 to prevent large payload processing.
+                'password' => ['bail', 'required', 'string', 'confirmed', Password::defaults(), 'max:255'], // Bail and order rules to exit early; max:255 to prevent large payload processing.
             ]);
         } catch (ValidationException $e) {
             $this->reset('current_password', 'password', 'password_confirmation');
