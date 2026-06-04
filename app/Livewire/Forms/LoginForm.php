@@ -14,10 +14,10 @@ class LoginForm extends Form
 {
     protected ?string $throttleKey = null;
 
-    #[Validate(['bail', 'required', 'string', 'email'])]
+    #[Validate(['bail', 'required', 'string', 'email', 'max:255'])] // Bail and max:255 to prevent processing of oversized payloads.
     public string $email = '';
 
-    #[Validate(['bail', 'required', 'string'])]
+    #[Validate(['bail', 'required', 'string', 'max:255'])] // Bail and max:255 to prevent expensive hashing of oversized payloads.
     public string $password = '';
 
     #[Validate('boolean')]
