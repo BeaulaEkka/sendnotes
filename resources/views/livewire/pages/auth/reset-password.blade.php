@@ -35,8 +35,8 @@ new #[Layout('layouts.guest')] class extends Component
     {
         $this->validate([
             'token' => ['required'],
-            'email' => ['required', 'string', 'email'],
-            'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
+            'email' => ['bail', 'required', 'string', 'email', 'max:255'], // Bail to avoid unnecessary string/regex checks
+            'password' => ['bail', 'required', 'string', 'max:255', 'confirmed', Rules\Password::defaults()], // Ordered by cost to trigger early exit
         ]);
 
         // Here we will attempt to reset the user's password. If it is successful we
