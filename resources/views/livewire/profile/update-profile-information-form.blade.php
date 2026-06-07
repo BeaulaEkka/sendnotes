@@ -34,9 +34,9 @@ new class extends Component
                 'bail', // Stop validation after first failure to avoid unnecessary DB queries.
                 'required',
                 'string',
+                'max:255',
                 'lowercase',
                 'email',
-                'max:255',
                 // Only validate uniqueness if the email has changed to save a database query.
                 $this->email !== $user->email ? Rule::unique(User::class) : null,
             ],
