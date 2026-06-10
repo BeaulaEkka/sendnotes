@@ -28,8 +28,9 @@ new class extends Component
             throw $e;
         }
 
+        // Removing manual Hash::make() as the User model has the 'hashed' cast which handles it automatically.
         Auth::user()->update([
-            'password' => Hash::make($validated['password']),
+            'password' => $validated['password'],
         ]);
 
         $this->reset('current_password', 'password', 'password_confirmation');
