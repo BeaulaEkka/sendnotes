@@ -45,8 +45,9 @@ new #[Layout('layouts.guest')] class extends Component
         $status = Password::reset(
             $this->only('email', 'password', 'password_confirmation', 'token'),
             function ($user) {
+                // Removing manual Hash::make() as the User model has the 'hashed' cast which handles it automatically.
                 $user->forceFill([
-                    'password' => Hash::make($this->password),
+                    'password' => $this->password,
                     'remember_token' => Str::random(60),
                 ])->save();
 
