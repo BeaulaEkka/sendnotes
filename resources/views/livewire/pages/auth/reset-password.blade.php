@@ -46,7 +46,7 @@ new #[Layout('layouts.guest')] class extends Component
             $this->only('email', 'password', 'password_confirmation', 'token'),
             function ($user) {
                 $user->forceFill([
-                    'password' => Hash::make($this->password),
+                    'password' => $this->password, // Hashed automatically by 'hashed' cast on User model.
                     'remember_token' => Str::random(60),
                 ])->save();
 

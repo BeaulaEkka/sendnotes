@@ -23,12 +23,11 @@ new #[Layout('layouts.guest')] class extends Component
     {
         $validated = $this->validate([
             'name' => ['bail', 'required', 'string', 'max:255'],
-            'email' => ['bail', 'required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class], // Bail to avoid redundant DB unique check.
+            'email' => ['bail', 'required', 'string', 'max:255', 'lowercase', 'email', 'unique:'.User::class], // 'max:255' before 'lowercase' and 'email' for earlier bail on oversized payloads.
             'password' => ['bail', 'required', 'string', 'max:255', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $validated['password'] = Hash::make($validated['password']);
-
+        // Password hashing is handled automatically by the User model's 'hashed' cast.
         event(new Registered($user = User::create($validated)));
 
         Auth::login($user);
