@@ -17,3 +17,7 @@
 ## 2026-05-20 - Validation Rule Ordering for Efficiency
 **Learning:** When using the 'bail' rule, the order of subsequent rules matters. Placing inexpensive string constraints like 'max:255' or 'confirmed' before expensive database lookups or hashing rules (like 'current_password' or 'Password::defaults()') ensures earlier exits and fewer wasted resources.
 **Action:** Order validation rules from least to most expensive, starting with basic format and length checks, then local comparisons, and finally database/external checks.
+
+## 2026-05-21 - Leveraging Idempotent Hashed Casts
+**Learning:** In Laravel 10.41+, the 'hashed' model cast is idempotent; it detects if a string is already hashed via `Hash::isHashed()` and avoids double-hashing. Removing manual `Hash::make()` calls in components when the model has this cast is a performance optimization that avoids redundant logic checks and method overhead.
+**Action:** Do not manually hash passwords before assigning them to model attributes that use the `hashed` cast.
