@@ -6,6 +6,10 @@
 **Learning:** Validation rules like `unique` or `current_password` involve database queries or expensive hashing. Without the `bail` rule, these are executed even if previous rules (like `required` or `email` format) fail.
 **Action:** Always include `bail` at the start of validation rule arrays for attributes that have database-driven or computationally expensive rules to ensure early exit on failure.
 
+## 2026-06-13 - Validation Rule Ordering for Early Exit
+**Learning:** When using the `bail` rule, the order of subsequent rules determines the efficiency of validation. Executing cheap checks like `max:255` before computationally expensive regex checks (like `email`) or database-driven rules (like `unique`) ensures that invalid or malicious payloads are rejected as early as possible, saving CPU and DB resources.
+**Action:** Order validation rules from least to most expensive (length -> format -> database) to maximize the effectiveness of the `bail` rule.
+
 ## 2026-05-18 - Efficient Password Confirmation
 **Learning:** Manual password validation using `Auth::validate(['email' => $user->email, 'password' => $password])` triggers a redundant database query to re-fetch the user by email.
 **Action:** Use the Laravel `current_password` validation rule for authenticated users to verify their password without an extra database lookup.
