@@ -21,3 +21,7 @@
 ## 2026-05-21 - Leveraging Idempotent Hashed Casts
 **Learning:** In Laravel 10.41+, the 'hashed' model cast is idempotent; it detects if a string is already hashed via `Hash::isHashed()` and avoids double-hashing. Removing manual `Hash::make()` calls in components when the model has this cast is a performance optimization that avoids redundant logic checks and method overhead.
 **Action:** Do not manually hash passwords before assigning them to model attributes that use the `hashed` cast.
+
+## 2026-05-22 - Optimizing Registration Validation Order
+**Learning:** In the registration flow, the `email` field often had expensive `unique` or `email` regex checks running before basic `max:255` length checks.
+**Action:** Place the `max:255` rule immediately after `bail` and before `email` or `unique` rules. This ensures that oversized payloads are rejected instantly without triggering complex regex or database lookups.
