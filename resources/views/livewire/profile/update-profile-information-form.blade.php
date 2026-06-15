@@ -34,7 +34,7 @@ new class extends Component
                 'bail', // Stop validation after first failure to avoid unnecessary DB queries.
                 'required',
                 'string',
-                'max:255',
+                'max:255', // Place before more expensive rules to ensure early exit for oversized payloads.
                 'lowercase',
                 'email',
                 // Only validate uniqueness if the email has changed to save a database query.
