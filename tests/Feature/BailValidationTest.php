@@ -31,6 +31,25 @@ test('profile update validation behavior with bail on email format', function ()
     expect(count($uniqueQueries))->toBe(0);
 });
 
+test('registration validation behavior with bail on oversized email', function () {
+    DB::enableQueryLog();
+
+    try {
+        Volt::test('pages.auth.register')
+            ->set('email', str_repeat('a', 256).'@example.com')
+            ->call('register');
+    } catch (\Illuminate\Validation\ValidationException $e) {
+    }
+
+    $queries = DB::getQueryLog();
+    $uniqueQueries = array_filter($queries, function ($query) {
+        return str_contains($query['query'], 'select count(*)');
+    });
+
+    // Should be 0 because 'max:255' failed and we have 'bail' before 'lowercase', 'email', and 'unique'
+    expect(count($uniqueQueries))->toBe(0);
+});
+
 test('profile update validation behavior with bail on other fields', function () {
     $user = User::factory()->create([
         'email' => 'original@example.com',
