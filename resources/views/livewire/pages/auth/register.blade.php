@@ -22,7 +22,15 @@ new #[Layout('layouts.guest')] class extends Component
     {
         $validated = $this->validate([
             'name' => ['bail', 'required', 'string', 'max:255'],
-            'email' => ['bail', 'required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class], // Bail to avoid redundant DB unique check.
+            'email' => [
+                'bail', // Stop validation after first failure.
+                'required',
+                'string',
+                'max:255', // Check length before more expensive operations like 'lowercase' and 'email' (regex).
+                'lowercase',
+                'email',
+                'unique:'.User::class, // Avoid redundant DB unique check if other rules fail.
+            ],
             'password' => ['bail', 'required', 'string', 'max:255', 'confirmed', Rules\Password::defaults()],
         ]);
 
