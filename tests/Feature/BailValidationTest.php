@@ -82,3 +82,21 @@ test('registration validation behavior with bail', function () {
 
     expect(count($uniqueQueries))->toBe(0);
 });
+
+test('registration validation behavior with bail on oversized email', function () {
+    DB::enableQueryLog();
+
+    try {
+        Volt::test('pages.auth.register')
+            ->set('email', str_repeat('a', 300).'@example.com') // fails 'max:255'
+            ->call('register');
+    } catch (\Illuminate\Validation\ValidationException $e) {
+    }
+
+    $queries = DB::getQueryLog();
+    $uniqueQueries = array_filter($queries, function ($query) {
+        return str_contains($query['query'], 'select count(*)');
+    });
+
+    expect(count($uniqueQueries))->toBe(0);
+});
